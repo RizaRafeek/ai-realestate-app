@@ -1,0 +1,18 @@
+# Virtual environment
+rentenv/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+
+# Local database
+db.sqlite3
+
+# Uploaded media
+realestate/media/
+
+# Environment variables and secrets
+.env
+
+# Archives
+*.zip
