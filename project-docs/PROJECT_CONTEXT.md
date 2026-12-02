@@ -198,3 +198,31 @@ Build a Dubai-first rental platform with a multi-country-capable architecture.
 - No backend code changes confirmed during Day 5.
 
 ----------------------------------------------------------------------------------
+
+# Project Context
+
+## Backend — Current Implementation
+
+### Filtering
+- `PropertyFilter` with `DjangoFilterBackend`.
+- Filters: `property_type`, `min_price`, `max_price`.
+
+### Search
+- DRF `SearchFilter`.
+- Fields: `title`, `description`, `location`.
+
+### Ordering
+- DRF `OrderingFilter`.
+- Fields: `price_per_year`, `area_sqft`, `bedroom_count`.
+
+### Pagination
+- `PageNumberPagination`.
+- `page_size = 2`.
+
+### Verification
+- Filtering, search, ordering and pagination manually tested.
+- Combined filters tested successfully.
+- Two-bedroom apartment under AED 60,000 query verified.
+- Automated regression tests pending.
+
+---------------------------------------------------------------------------------------

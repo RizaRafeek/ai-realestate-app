@@ -173,3 +173,26 @@ Day 5 practical manual testing completed.
 Some verification and automated testing remain pending.
 
 ----------------------------------------------------------------------
+
+# Task Tracker
+
+## Week 1 — Backend
+- [x] Day 1 — Project Audit & Setup
+- [x] Day 2 — Models & ORM
+- [x] Day 3 — Serializers & Validation
+- [x] Day 4 — Views & ViewSets
+- [x] Day 5 — Authentication & Permissions (manual testing)
+- [x] Day 6 — Search, Filtering & Pagination
+- [ ] Day 7 — Automated Testing & Backend Review
+
+## Day 6 Checklist
+- [x] Property-type filtering
+- [x] Price-range filtering
+- [x] Search
+- [x] Ordering
+- [x] Pagination
+- [x] Combined filter testing
+- [x] Independent query challenge
+- [ ] Automated regression tests
+
+----------------------------------------------------------------------------

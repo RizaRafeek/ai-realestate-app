@@ -193,3 +193,26 @@ The serializer defines the API's data contract: what clients can submit, what th
 
 --------------------------------------------------------------------------
 
+# Day 6 — Search, Filtering & Pagination
+
+## Completed
+- Implemented property-type filtering using `Meta.fields`.
+- Verified minimum and maximum price filters (`gte`, `lte`).
+- Configured search across title, description and location.
+- Tested ascending and descending price ordering.
+- Verified pagination (`page_size = 2`).
+- Tested combined filters, ordering and pagination.
+- Completed two-bedroom apartment under AED 60,000 challenge.
+
+## Key Learnings
+- `Meta.fields` generates model-field filters.
+- Explicit filters support custom lookups.
+- `SearchFilter` uses `search_fields` and `?search=`.
+- `OrderingFilter` uses `?ordering=`; `-` means descending.
+- Backend filtering reduces network traffic and client-side processing.
+
+## Testing
+- All features manually verified through Postman.
+- Automated regression tests pending.
+
+----------------------------------------------------------------------------------------
