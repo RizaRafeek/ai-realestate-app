@@ -62,3 +62,114 @@
 Continue with environment variables and secret management afterward.
 
 **Rule:** Never mark a task complete without implementation and verification.
+
+
+-----------------------------------------------------------------------------
+
+# Day 3 — Task Tracker
+
+## Completed
+
+- [x] Reviewed the existing property serializer.
+- [x] Identified fields clients may submit.
+- [x] Identified fields that must be read-only.
+- [x] Used an explicit serializer field list.
+- [x] Reviewed required, optional, nullable, and blank field behaviour.
+- [x] Added/reviewed field-level validation for price, bedrooms, bathrooms, and area.
+- [x] Reviewed nested, read-only property images.
+- [x] Reviewed image size and content-type validation.
+- [x] Manually tested the reported valid and invalid API cases.
+
+## Deferred
+
+- [ ] Add automated regression tests for serializer validation during the dedicated testing phase.
+
+## Day 3 status
+
+**Completed**, based on the implementation and manual tests reported during the session.
+
+## Next
+
+Proceed to Day 4 from the agreed 30-day programme. Do not repeat Day 3 unless a bug is discovered.
+
+------------------------------------------------------------------------------------------
+
+# Task Tracker — Day 4
+
+**Topic:** Views, ViewSets and API Design
+
+## Part 1 — Concepts
+- [x] FBV, CBV, APIView and GenericAPIView.
+- [x] ViewSets and ModelViewSet.
+- [x] Routers and CRUD actions.
+- [x] HTTP methods and status codes.
+- [x] Authentication vs permissions.
+
+## Part 2 — Architecture
+- [x] Understand URL → Router → ViewSet flow.
+- [x] Review PropertyViewset.
+- [x] Review PropertyImageViewSet.
+- [x] Understand permission classes.
+- [x] Understand `perform_create()`.
+
+## Part 3 — Project Audit
+- [x] Map Property endpoints.
+- [x] Map Image endpoints.
+- [x] Review supported CRUD actions.
+- [x] Review authentication and ownership rules.
+
+## Part 4 — Request Flows
+- [x] Discuss Property creation.
+- [x] Discuss Property retrieval.
+- [x] Discuss Property update.
+- [ ] Independently draw and save all three diagrams.
+
+## Part 5 — Practical Verification
+- [x] Previous manual testing reported by learner.
+- [ ] Automated regression tests.
+- [ ] Record actual response codes and results.
+
+## Part 6 — Assessment
+- [x] Explain ModelViewSet selection.
+- [x] Explain router responsibilities.
+- [x] Explain object-level permissions.
+- [x] Understand create vs update status codes.
+
+## Day 4 Result
+**Learning and architecture review completed.**
+
+No code changes confirmed. Previously performed tests were not repeated.
+
+## Next
+Proceed to Day 5 according to the agreed 30-day roadmap.
+
+--------------------------------------------------------------------------------
+
+# Task Tracker
+
+## Day 5 — Authentication and Permissions
+
+### Completed
+- [x] Reviewed authentication configuration.
+- [x] Understood Django session authentication.
+- [x] Tested owner property update.
+- [x] Tested cross-user property update restriction.
+- [x] Tested cross-user property deletion restriction.
+- [x] Tested cross-user image upload restriction.
+- [x] Tested owner image upload.
+
+### Pending
+- [ ] Test unauthenticated GET and POST access.
+- [ ] Revise `has_permission()` vs `has_object_permission()`.
+- [ ] Write automated authentication and ownership tests.
+- [ ] Verify image update and deletion ownership behaviour.
+
+### Knowledge Gaps
+- Precise DRF request lifecycle.
+- Difference between view-level and object-level permission checks.
+
+## Current Status
+Day 5 practical manual testing completed.
+Some verification and automated testing remain pending.
+
+----------------------------------------------------------------------

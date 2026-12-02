@@ -1,8 +1,32 @@
 from django.db import models
+from django.db.models import Q
 from django.contrib.auth.models import User
+
 
 # Create your models here.
 class Property(models.Model):
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                check=Q(price_per_year__gt=0),
+                name="property_price_per_year_gt_0",
+             ),
+            models.CheckConstraint(
+                check=Q(area_sqft__gt=0) | Q(area_sqft__isnull=True),
+                name="property_area_sqft_gt_0",
+            ),
+            models.CheckConstraint(
+                check=Q(bathroom_count__gt=0) | Q(bathroom_count__isnull=True),
+                name="property_bathroom_count_gt_0_or_null",
+            ),
+            models.CheckConstraint(
+                check=Q(bedroom_count__gte=0),
+                name="property_bedroom_count_gte_0",
+            ),
+        ]
+
+
     title = models.CharField(max_length=100)
     description = models.CharField(max_length=500)
     property_type = models.CharField(max_length=50, choices=[('Apartment','Apartment'),('Villa','Villa'), ('Studio','Studio'), ('Townhouse', 'Townhouse'),('Penthouse','Penthouse'),('other','other')], default='other')

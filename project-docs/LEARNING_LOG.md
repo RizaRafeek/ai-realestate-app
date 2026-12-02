@@ -41,3 +41,155 @@ Existing backend reviewed, current functionality inventoried, and architectural 
 ORM fundamentals checkpoint passed.
 
 Earlier test execution reported four passing tests. Current test source should be verified before relying on that result.
+
+---------------------------------------------------------------------------------
+
+# Day 3 — Serializers and Validation
+
+## Concepts learned
+
+### 1. Serialization and deserialization
+
+- **Serialization:** converting Python/Django objects into a representation the client can consume, commonly JSON.
+- **Deserialization:** processing incoming request data into Python data, then validating it so it can be used safely.
+
+### 2. Parser vs serializer
+
+- A **parser** converts the request body (for example, JSON) into Python data structures.
+- A **serializer** validates incoming data and converts model instances or other Python objects into response representations.
+
+### 3. `Serializer` vs `ModelSerializer`
+
+- `Serializer` requires fields to be declared manually. Creation and update behaviour must be implemented when needed.
+- `ModelSerializer` derives fields and validators from a Django model and provides default `create()` and `update()` implementations.
+
+### 4. Serializer field behaviour
+
+- **Writable (default):** accepted as input and included in output.
+- **Read-only:** included in output but ignored/rejected as client-controlled input.
+- **Write-only:** accepted as input but omitted from output.
+
+### 5. How to decide which fields belong in an API
+
+For each model field, ask:
+
+1. Does the API need to show this field? If not, exclude it.
+2. Does the client need to submit or change it? If yes, make it writable.
+3. Must the client see it but not control it? Include it as read-only.
+4. Is it sensitive or purely internal? Exclude it unless there is a clear API requirement.
+
+Use an explicit `fields` list to define the API contract and avoid exposing future model fields accidentally.
+
+### 6. Required and optional fields
+
+- `required=False`: the client may omit the field.
+- `allow_null=True`: the field accepts `None` / JSON `null`.
+- `allow_blank=True`: a string field accepts an empty string.
+- In `ModelSerializer`, generated behaviour is influenced by model options such as `blank`, `null`, and `default`; verify actual API behaviour.
+
+### 7. Field-level validation
+
+A method named `validate_<field_name>(self, value)` validates one field. It should return the validated value or raise `serializers.ValidationError`.
+
+### 8. Nested serializers
+
+`images = PropertyImageSerializer(many=True, read_only=True)` represents multiple related images in a property response. Because it is read-only, it does not provide nested image creation through the property endpoint.
+
+### 9. Create and update
+
+`ModelSerializer` supplies default `create()` and `update()` behaviour. Custom methods are only needed when the required persistence behaviour differs from the defaults.
+
+## Day 3 takeaway
+
+The serializer defines the API's data contract: what clients can submit, what they can see, and what validation applies.
+
+--------------------------------------------------------------------------------------
+
+
+# Day 4 — Views, ViewSets and API Design
+
+**Status:** Completed (learning and architecture review)
+
+## Topics Covered
+- FBV vs CBV, APIView and GenericAPIView.
+- ViewSets and ModelViewSet.
+- Routers and automatic URL generation.
+- CRUD actions and HTTP methods.
+- HTTP status codes: 200, 201, 204, 400, 401, 403, 404, 405.
+- Authentication vs permissions.
+- Request-response lifecycle.
+- `has_permission()` vs `has_object_permission()`.
+- `perform_create()` and ownership validation.
+
+## Project Understanding
+- `ModelViewSet` handles standard CRUD operations.
+- Routers map URLs and HTTP methods to ViewSet actions.
+- Property GET requests are public.
+- Write operations require authentication and ownership.
+- Property ownership is assigned using `request.user`.
+- Image uploads verify ownership of the associated Property before saving.
+
+## Request Flows
+- **Create:** URL → Router → ViewSet → Permissions → Serializer → `perform_create()` → ORM → Database → 201.
+- **Retrieve:** URL → Router → ViewSet → Permissions → ORM → Serializer → 200.
+- **Update:** URL → Router → ViewSet → Permissions → Serializer → ORM → Database → 200.
+
+## Assessment
+- Part 1: 9/10 (final quiz).
+- Part 2: 14/15.
+- Main revision area: 401 vs 403 vs 405.
+
+## Pending
+- Independently document the three request-flow diagrams.
+- Complete automated regression tests.
+- Verify actual response codes through recorded test evidence.
+
+**Note:** No code changes were made during Day 4.
+
+
+-----------------------------------------------------------------------------------
+
+
+# Day 5 — Authentication and Permissions
+
+## Authentication Concepts
+-**Basic:** credentials -> base64code(credentials)     --not used in production
+-**Digest**  credentials -> MD5 hashing(credentials)       --outdated
+-**API Key Authentication** -> api server mid layer  -> key hashed and scope both saved in database   (key leakage: anyone can access)
+-**Session-based**  credentials -> create session -> session id (Redis) -> set session cookie
+   for future : request with cookie -> lookup session -> check session valid/invalid(authorization)
+
+## Topics Covered
+- Authentication vs Authorization.
+- Django sessions and session cookies.
+- DRF SessionAuthentication and BasicAuthentication defaults.
+- `request.user` and authenticated requests.
+- Custom permission classes.
+- Object-level permissions.
+- Ownership-based access control.
+
+## Practical Work
+- Reviewed existing authentication configuration.
+- Tested property updates using two users.
+- Verified owner-only property modifications.
+- Tested unauthorized property deletion.
+- Tested image uploads against property ownership.
+
+## Key Learnings
+- Authentication identifies the requesting user.
+- Authorization determines what the user can access or modify.
+- SessionAuthentication identifies users through session cookies.
+- `perform_create()` assigns ownership using `request.user`.
+- Object-level permissions enforce property ownership.
+
+## Assessment
+- Owner can update their own property.
+- Another user cannot update or delete that property.
+- Image uploads are restricted to property owners.
+
+## Pending Revision
+- Difference between `has_permission()` and `has_object_permission()`.
+- Automated regression tests for authentication and ownership.
+
+--------------------------------------------------------------------------
+

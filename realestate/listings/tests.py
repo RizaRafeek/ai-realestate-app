@@ -1,7 +1,10 @@
 from django.test import TestCase
 from rest_framework.test import APITestCase
 from django.contrib.auth.models import User
-from listings.models import Property
+from listings.models import Property, PropertyImage
+from django.db import connection
+from django.test.utils import CaptureQueriesContext
+from django.core.files.uploadedfile import SimpleUploadedFile
 
 # Create your tests here.
 class PropertyAPITests(APITestCase):
@@ -81,3 +84,49 @@ class PropertyAPITests(APITestCase):
         self.client.force_authenticate(user=agent1)
 
         response = self.client.get(f'/listing/listings/{id}')
+
+
+
+    def test_property_list_query_count(self):
+        agent = User.objects.create_user(
+            username='agent',
+            password='testpassword123'
+        )
+
+        for i in range(5):
+            property = Property.objects.create(
+            title=f'Apartment {i}',
+            description='Beautiful apartment',
+            property_type='Apartment',
+            price_per_year='50000.00',
+            bedroom_count=2,
+            bathroom_count=2,
+            area_sqft=1200,
+            furnishing_status='Furnished',
+            location='Dubai Marina',
+            agent=agent
+        )
+
+            image= SimpleUploadedFile(
+                name=f'image{i}.jpg',
+                content=(
+                    b'\xff\xd8\xff\xe0\x00\x10JFIF\x00'
+                    b'\xff\xd9'
+                ),
+                content_type='image/jpeg'
+            )
+
+            PropertyImage.objects.create(
+                property=property,
+                image=image,
+            )
+    
+
+        with CaptureQueriesContext(connection) as queries:
+            response=self.client.get('/listing/listings/')
+
+        self.assertEqual(response.status_code, 200)
+
+        print(f'\nTotal database queries: {len(queries)}')
+        for query in queries:
+            print(query['sql'])

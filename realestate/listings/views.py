@@ -15,7 +15,7 @@ from .pagination import PropertyPagination
 # Create your views here.
 class PropertyViewset(viewsets.ModelViewSet):
     serializer_class = PropertySerializer
-    queryset = Property.objects.all().order_by('id')
+    queryset = Property.objects.prefetch_related('images').order_by('id')
 
     permission_classes = [UserPermissions]
 

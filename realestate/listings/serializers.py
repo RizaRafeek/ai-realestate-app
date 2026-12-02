@@ -5,7 +5,8 @@ from .models import Property, PropertyImage
 class PropertyImageSerializer(serializers.ModelSerializer):
     class Meta:
         model = PropertyImage
-        fields = '__all__'
+        fields = ['id','image', 'property']
+        read_only_fields = ('id',)
 
     def validate_image(self, value):
         if value.size > 5 * 1024 * 1024:
@@ -21,8 +22,8 @@ class PropertySerializer(serializers.ModelSerializer):
     images = PropertyImageSerializer(many=True, read_only = True)
     class Meta:
         model = Property
-        fields = '__all__'
-        read_only_fields = ('agent',)
+        fields = ['id','title', 'description', 'property_type', 'price_per_year','bedroom_count', 'bathroom_count', 'area_sqft', 'furnishing_status', 'location', 'agent', 'images']
+        read_only_fields = ('agent','id')
 
     def validate_price_per_year(self, value):
         if value <= 0:

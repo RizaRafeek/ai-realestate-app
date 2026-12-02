@@ -57,3 +57,144 @@ Building a Dubai-first, multi-country-capable AI real estate rental platform.
 - Production deployment
 
 **Note:** Identified improvements are not yet implemented.
+
+----------------------------------------------------------------------------------------
+
+
+# Day 3 — Project Context: Serializers and Validation
+
+## Scope
+
+This file records only the serializer-related implementation and decisions made on Day 3. It is not a complete project history.
+
+## Files and implementation reviewed
+
+### `PropertySerializer`
+
+- Uses `ModelSerializer`.
+- Exposes an explicit list of property fields.
+- `id` and `agent` are read-only.
+- Includes related property images through a nested, read-only `images` field.
+- Field-level validation is implemented for:
+  - `price_per_year`: must be greater than zero.
+  - `bedroom_count`: cannot be negative.
+  - `bathroom_count`: may be `None`; otherwise must be greater than zero.
+  - `area_sqft`: may be `None`; otherwise must be greater than zero.
+
+### `PropertyImageSerializer`
+
+- Uses `ModelSerializer`.
+- Exposes `id`, `image`, and `property`.
+- `id` is read-only.
+- Image validation rejects files larger than 5 MB.
+- Accepted content types: JPEG, PNG, and WebP.
+
+## API field decisions
+
+- Property `id`: read-only.
+- Property `agent`: read-only; assigned by the backend rather than trusted from client input.
+- Property fields intended for listing details: writable unless otherwise specified.
+- Nested `images`: read-only in the property serializer; image uploads use the image endpoint.
+- Image `property`: writable in the image serializer so an uploaded image can be associated with a property.
+
+## Verification reported
+
+Manual API testing was reported for:
+
+- Invalid price, bedroom, bathroom, and area values.
+- Missing required fields.
+- Optional fields such as bathroom count, area, furnishing status, and property type.
+- Image size and content-type validation.
+
+These are reported manual checks, not a claim that automated regression tests have been added.
+
+## Deferred / not completed on Day 3
+
+- Automated regression tests for serializer validation are deferred to the programme's testing phase.
+- No custom `create()` or `update()` method was required for the current serializer behaviour.
+
+-----------------------------------------------------------------------------------
+
+# Project Context — AI Real Estate App
+
+## Project Goal
+Build a Dubai-first rental platform with a multi-country-capable architecture.
+
+## Tech Stack
+- Backend: Python, Django, Django REST Framework.
+- Database: SQLite (development).
+- Filtering: django-filter.
+- Frontend: Flutter / Dart (planned).
+- AI integration: Planned.
+
+## Implemented Backend
+- Property and PropertyImage models.
+- Property CRUD using ModelViewSet.
+- Image upload endpoint.
+- Public property viewing.
+- Authentication and ownership permissions.
+- Server-side agent assignment.
+- Serializer validation.
+- Nested property images.
+- Search, filtering, ordering and pagination.
+- Media serving in development.
+
+## Architecture Decisions
+- ModelViewSet for standard CRUD operations.
+- Router for automatic endpoint generation.
+- `has_permission()` for endpoint-level access.
+- `has_object_permission()` for existing-object ownership checks.
+- `perform_create()` for creation-time ownership validation and agent assignment.
+
+## Current Progress
+- Day 1: Project audit — Completed.
+- Day 2: Models and ORM — Completed.
+- Day 3: Serializers and validation — Completed.
+- Day 4: Views, ViewSets and API design — Completed (learning/review).
+
+## Known Pending Work
+- Automated regression tests.
+- PostgreSQL migration.
+- Environment variables and secret management.
+- Authentication and security review.
+- Image validation improvements.
+- Image file cleanup strategy.
+- Database constraints and indexing.
+- Flutter integration.
+- AI integration.
+- Deployment and documentation.
+
+**Important:** Do not mark features as tested or completed without evidence.
+
+----------------------------------------------------------------------------
+
+# Project Context — Day 5
+
+## Authentication
+- Django built-in authentication system.
+- DRF default authentication classes:
+  - SessionAuthentication
+  - BasicAuthentication
+- No explicit `DEFAULT_AUTHENTICATION_CLASSES` configured.
+- Django sessions and authentication middleware enabled.
+
+## Permissions
+- `UserPermissions` protects Property operations.
+- `PropertyImagePermissions` protects image operations.
+- Property ownership assigned through `request.user`.
+- Image uploads validate Property ownership in `perform_create()`.
+
+## Verified Behaviour
+- Public property GET access.
+- Owner can update their own property.
+- Non-owner receives 403 when updating or deleting another user's property.
+- Non-owner cannot upload images to another user's property.
+- Owner can upload images to their own property.
+
+## Testing Notes
+- Manual Postman tests performed.
+- Unauthenticated access testing skipped.
+- Automated regression tests remain pending.
+- No backend code changes confirmed during Day 5.
+
+----------------------------------------------------------------------------------
