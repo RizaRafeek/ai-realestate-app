@@ -12,6 +12,6 @@ class PropertyFilter(FilterSet):
     )
     class Meta:
         model = Property
-        fields =[]
+        fields =['property_type']
 
 
