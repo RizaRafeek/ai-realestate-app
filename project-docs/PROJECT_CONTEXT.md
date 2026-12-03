@@ -226,3 +226,61 @@ Build a Dubai-first rental platform with a multi-country-capable architecture.
 - Automated regression tests pending.
 
 ---------------------------------------------------------------------------------------
+
+# Day 7 Update — Backend Testing
+
+## Backend Testing Status
+
+The Django backend currently has 17 automated tests.
+
+All 17 tests passed in the latest full test run.
+
+### Verified Functionality
+
+**Property API**
+- Public property listing.
+- Public single-property retrieval.
+- Authenticated property creation.
+- Owner-only property updates.
+- Owner-only property deletion.
+- Protection against cross-agent modifications.
+
+**Validation**
+- Negative property prices rejected.
+- Missing required title rejected.
+- Oversized images rejected.
+- Unsupported image MIME types rejected.
+
+**Image Management**
+- Valid image upload by property owner.
+- Unauthorized image upload rejected.
+- Image ownership restrictions verified.
+
+**Filtering and Pagination**
+- Property-type filtering tested.
+- Pagination tested.
+- Property listing query count verified at 3 queries.
+
+## Current Test Environment
+
+- Django 5.2.19
+- Django REST Framework
+- SQLite
+- Python automated tests using `APITestCase`
+- Pillow for image generation in tests
+
+## Known Considerations
+
+- The image upload view currently performs an ownership check before saving.
+- Explicitly passing the ownership-checked property object to `serializer.save(property=property)` was suggested but has not been confirmed as implemented.
+- MIME type validation alone does not guarantee that uploaded files are genuine images.
+- Physical image file cleanup and production image storage still need review.
+
+## Current Project Milestone
+
+**Week 1 — Backend Development: Completed**
+
+The backend has implemented and tested its core property management, permissions, filtering, pagination and image validation functionality.
+
+Next milestone: Flutter application development, following the agreed 30-day master plan.
+----------------------------------------------------------------------------------------

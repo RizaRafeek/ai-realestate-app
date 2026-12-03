@@ -196,3 +196,58 @@ Some verification and automated testing remain pending.
 - [ ] Automated regression tests
 
 ----------------------------------------------------------------------------
+
+## Day 7 — Automated Testing & Backend Review
+
+**Status: Completed**
+
+### Learning Objectives
+- [x] Unit testing and API testing
+- [x] Test cases and assertions
+- [x] Test database
+- [x] Positive and negative test scenarios
+- [x] Regression testing
+
+### Project Tasks
+- [x] Review existing automated tests.
+- [x] Test property creation.
+- [x] Test property list and detail retrieval.
+- [x] Test property updates and deletion.
+- [x] Test ownership permissions.
+- [x] Test invalid property inputs.
+- [x] Test property-type filtering.
+- [x] Test pagination.
+- [x] Test valid image uploads.
+- [x] Test rejection of images larger than 5 MB.
+- [x] Test rejection of unsupported image MIME types.
+- [x] Test image ownership restrictions.
+- [x] Run the complete test suite.
+
+### Verification Results
+- Total automated tests: **17**
+- Passed: **17**
+- Failed: **0**
+- Django system checks: No issues.
+- Property list query count: 3 queries.
+
+### Checkpoint
+- [x] Explain why both HTTP response status and database state must be tested.
+
+### Remaining Backend Improvements
+- [ ] Add more automated test coverage where needed.
+- [ ] Review authentication configuration.
+- [ ] Review image file cleanup behaviour.
+- [ ] Review permission and queryset security.
+- [ ] Migrate SQLite to PostgreSQL.
+- [ ] Review production security and deployment configuration.
+
+---
+
+## Next Step
+
+Proceed to **Day 8** according to the agreed 30-day master plan.
+
+Do not skip the remaining backend improvements; address them at the appropriate stages of the programme.
+
+---------------------------------------------------------------------------------------
+

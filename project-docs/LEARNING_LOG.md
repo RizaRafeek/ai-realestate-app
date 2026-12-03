@@ -216,3 +216,68 @@ The serializer defines the API's data contract: what clients can submit, what th
 - Automated regression tests pending.
 
 ----------------------------------------------------------------------------------------
+
+# Day 7 — Automated Testing & Backend Review
+
+## Concepts Learned
+
+### 1. API Testing
+- Use `APITestCase` to test API endpoints.
+- Send GET, POST, PATCH and DELETE requests.
+- Verify expected HTTP response status codes.
+
+### 2. Assertions
+- `assertEqual()` checks equality.
+- `assertIn()` checks whether a key exists.
+- `assertTrue()` and `assertFalse()` check conditions.
+- `assertGreater()` checks numerical comparisons.
+
+### 3. Database State Verification
+- HTTP responses alone do not prove that database operations behaved correctly.
+- Verify persisted data after create, update and delete operations.
+- Verify that unauthorized operations do not modify database records.
+
+### 4. Permissions Testing
+- Test authenticated and unauthenticated requests.
+- Verify that users cannot modify another user's property.
+- Verify ownership restrictions on image uploads.
+
+### 5. File Upload Testing
+- Generate test images in memory using Pillow.
+- Use `SimpleUploadedFile` to simulate uploads.
+- Test valid images, oversized files and unsupported MIME types.
+
+### 6. Regression Testing
+- Run the complete test suite after adding or changing functionality.
+- A passing test suite helps detect unintended changes to existing behaviour.
+
+## Practical Work Completed
+
+- Added property retrieval tests.
+- Added property update and delete tests.
+- Added cross-agent ownership tests.
+- Added invalid property input tests.
+- Added filtering and pagination tests.
+- Added image upload validation tests.
+- Added image ownership tests.
+- Verified the complete test suite.
+
+## Final Test Results
+
+- Tests discovered: 17
+- Tests passed: 17
+- Tests failed: 0
+- Database query count for property listing: 3
+- Django system checks: No issues.
+
+## Key Engineering Takeaway
+
+Testing both the HTTP response and database state provides stronger verification than checking either one independently.
+
+A successful API response does not automatically prove that the intended database operation occurred correctly.
+
+## Day 7 Status
+
+Completed. Backend testing and review milestone passed.
+
+------------------------------------------------------------------------
