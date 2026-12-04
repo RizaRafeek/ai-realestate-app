@@ -312,4 +312,29 @@ Day 9 – Flutter Layouts and Navigation.
 ## Next
 - [ ] Begin Day 10 tasks.
 
--------------------------------------------------------------------------------
+-----------------------------------------------------------------------------
+
+# Task Tracker
+
+## Days 1–7: Backend
+- [x] Day 1 – Project setup and backend audit
+- [x] Day 2 – Django models and ORM
+- [x] Day 3 – Serializers and validation
+- [x] Day 4 – API architecture and review
+- [x] Day 5 – Authentication and permissions
+- [x] Day 6 – Filtering, searching and pagination
+- [x] Day 7 – Backend testing and review
+
+## Days 8–16: Flutter Frontend
+- [x] Day 8 – Flutter fundamentals
+- [x] Day 9 – Layouts, widgets and navigation
+- [x] Day 10 – State, forms and validation
+
+
+## Current Status
+- Completed: Days 1–10
+- Current: Day 10 completed
+- Next: Day 11
+
+----------------------------------------------------------------------
+

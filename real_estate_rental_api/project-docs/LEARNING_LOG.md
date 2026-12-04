@@ -362,3 +362,35 @@ Day 8 implementation completed. Knowledge checkpoint completed with one minor co
 --------------------------------------------------------------------------
 
 
+## Day 10
+
+- Put validation logic inside the field whose input you want to validate
+
+
+### Topics Covered
+- StatefulWidget and setState()
+- Form and TextFormField
+- TextEditingController
+- Form validation
+- DropdownButtonFormField
+- Controller disposal using dispose()
+
+### Tasks Completed
+- Implemented Login form with email and password validation.
+- Implemented Registration form with password confirmation.
+- Implemented Property Enquiry form.
+- Added name, email, phone and message validation.
+- Added property selection dropdown.
+- Tested all three forms successfully.
+- Verified UI updates using setState().
+
+### Key Understanding
+- setState() notifies Flutter that widget state has changed and triggers a rebuild.
+- Controllers manage and retrieve input values.
+- Form validation checks user input before submission.
+- dispose() releases controller resources.
+
+### Checkpoint
+Passed: Explained why setState() triggers a UI rebuild.
+
+-----------------------------------------------------------------------
