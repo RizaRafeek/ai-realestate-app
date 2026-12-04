@@ -281,3 +281,84 @@ A successful API response does not automatically prove that the intended databas
 Completed. Backend testing and review milestone passed.
 
 ------------------------------------------------------------------------
+
+# Learning Log
+
+## Day 8 – Flutter Project Structure and Widgets
+
+### Completed
+- Verified Flutter and Dart installation.
+- Explored Flutter project structure.
+- Understood `main()` and `runApp()`.
+- Understood `MaterialApp`, `Scaffold`, and `BuildContext`.
+- Learned widget composition and the widget tree.
+- Understood `StatelessWidget` and `StatefulWidget`.
+- Learned the purpose of `build()` and `setState()`.
+- Created the basic application structure.
+- Built the initial Home Screen.
+- Understood the purpose of reusable widgets.
+
+### Implementation
+- Created the Flutter project: `real_estate_rental_app`.
+- Replaced the default counter application.
+- Created `RentalApp` as the root widget.
+- Created `HomeScreen` using `StatelessWidget`.
+- Successfully ran and tested the application in Chrome.
+
+### Knowledge Check
+- Completed a 15-question Day 8 quiz.
+- Score: 14/15.
+- Review point: Reusable widgets also make design changes easier because updates can be made in one component.
+
+### Status
+Day 8 implementation completed. Knowledge checkpoint completed with one minor concept to reinforce.
+
+-------------------------------------------------------------------------
+
+## Day 9
+
+- flex: Divides remaining space proportionally based on the sum of all flex values.
+- Expanded: Forces a child to stretch and fill 100% of its flex share (FlexFit.tight).
+- Flexible: Lets a child stay at its natural size unless it needs to shrink to avoid overflow (FlexFit.loose).
+- ListView vs. GridView (Real Estate): ListView is better on phones so property cards get full width for photos and details; GridView suits tablets and web.
+- Column vs. ListView: Column doesn't scroll and overflows past screen height, whereas ListView scrolls automatically.
+- ListView(children: [...]): Creates all widget objects upfront, so use it only for short, static lists.
+- ListView.builder: Builds and recycles items lazily on screen, making it essential for hundreds of dynamic listings.
+
+## Topics Covered
+- Row and Column: mainAxisAlignment and crossAxisAlignment.
+- Container and Padding: margin vs padding.
+- Expanded and Flexible: space allocation and fit behaviour.
+- ListView.builder and GridView.builder.
+- Scaffold and AppBar.
+- Navigation using Navigator.push() and Navigator.pop().
+- Reusable widgets using StatelessWidget.
+- Passing data through constructors.
+- Basic responsive layout testing.
+
+## Implementation
+- Built the property listing home screen.
+- Displayed properties using GridView.builder.
+- Created a reusable PropertyCard widget.
+- Displayed property images using Image.network().
+- Implemented navigation to DetailsScreen.
+- Passed property names through constructor parameters.
+- Tested layout behaviour at different browser widths.
+
+## Key Learnings
+- Constraints go down, sizes go up, parent sets position.
+- Expanded forces its child to fill allocated space.
+- Flexible allows its child to use less space.
+- Reusable widgets reduce duplicated UI code.
+- Constructor parameters allow widgets to display different data.
+
+## Assessment
+- Day 9 quiz: 15/15.
+- Layout and rendering checkpoint completed.
+
+## Status
+- Day 9 completed.
+
+--------------------------------------------------------------------------
+
+

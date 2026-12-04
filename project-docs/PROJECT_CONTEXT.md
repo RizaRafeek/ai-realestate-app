@@ -284,3 +284,82 @@ The backend has implemented and tested its core property management, permissions
 
 Next milestone: Flutter application development, following the agreed 30-day master plan.
 ----------------------------------------------------------------------------------------
+
+# Project Context
+
+## Project
+AI Real Estate Rental App
+
+## Frontend
+- Framework: Flutter
+- Language: Dart
+- Flutter version: 3.47.9
+- Dart version: 3.13.7
+
+## Project Structure
+- `real_estate_rental_api/` – Django REST API backend
+- `real_estate_rental_app/` – Flutter frontend
+
+## Current Flutter Implementation
+
+### `main.dart`
+- `main()` is the application entry point.
+- `runApp()` attaches the root widget to the Flutter framework.
+- `RentalApp` is the root widget.
+- `MaterialApp` configures the application.
+- `HomeScreen` is the initial screen.
+- `Scaffold` provides the basic screen structure.
+
+### Widgets Created
+- `RentalApp` – StatelessWidget
+- `HomeScreen` – StatelessWidget
+
+### Current UI
+- AppBar title: Property Rentals
+- Body: Welcome to the Real Estate Rental App
+
+## Concepts Covered
+- Flutter project structure
+- Widget tree and composition
+- StatelessWidget and StatefulWidget
+- State and setState()
+- BuildContext
+- build() method
+- Reusable widgets
+- MaterialApp and Scaffold
+
+## Current Status
+- Flutter environment configured.
+- Basic application created and running.
+- Day 8 completed.
+- Next milestone: Day 9 – Layouts and Navigation.
+
+--------------------------------------------------------------------
+
+# Project Context – AI Real Estate Rental App
+
+## Frontend Progress
+- Flutter frontend development is in progress.
+- Day 8: Flutter fundamentals and basic widgets completed.
+- Day 9: Layouts, navigation and reusable widgets completed.
+
+## Current Frontend Implementation
+- HomeScreen with Scaffold and AppBar.
+- Property listing using GridView.builder.
+- Reusable PropertyCard StatelessWidget.
+- Property images displayed using Image.network().
+- DetailsScreen for individual property navigation.
+- Navigation implemented using Navigator.push() and Navigator.pop().
+- Property data passed through constructor parameters.
+
+## Current Knowledge
+- Row, Column, Container and Padding.
+- Expanded and Flexible.
+- ListView and GridView.
+- StatelessWidget and widget reuse.
+- Basic navigation and responsive layout behaviour.
+
+## Next Milestone
+- Day 10: Continue frontend development according to the 30-day plan.
+
+--------------------------------------------------------------------------

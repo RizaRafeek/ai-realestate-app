@@ -250,4 +250,66 @@ Proceed to **Day 8** according to the agreed 30-day master plan.
 Do not skip the remaining backend improvements; address them at the appropriate stages of the programme.
 
 ---------------------------------------------------------------------------------------
+# Task Tracker
 
+## Day 8 – Flutter Project Structure and Widgets
+
+### Tasks
+- [x] Verify Flutter installation and environment.
+- [x] Create Flutter project.
+- [x] Explore Flutter project structure.
+- [x] Understand widget composition.
+- [x] Understand StatelessWidget.
+- [x] Understand StatefulWidget.
+- [x] Understand the build() method.
+- [x] Create basic application structure.
+- [x] Build the initial Home Screen.
+- [x] Identify reusable UI components.
+- [x] Run and test the application.
+- [x] Complete the Day 8 knowledge check.
+
+### Knowledge Check
+- Score: 14/15
+- [x] Understand application entry point.
+- [x] Understand root widget and MaterialApp.
+- [x] Understand widget tree and BuildContext.
+- [x] Understand state management fundamentals.
+- [ ] Reinforce all benefits of reusable widgets.
+
+### Bugs / Pending Issues
+- No confirmed Day 8 implementation bugs.
+- No pending Day 8 implementation tasks.
+
+### Overall Status
+Day 8: Completed
+
+### Next
+Day 9 – Flutter Layouts and Navigation.
+
+---------------------------------------------------------------------
+
+# Task Tracker
+
+## Day 9 – Flutter Layouts and Navigation
+
+- [x] Understand Row and Column.
+- [x] Implement Container and Padding.
+- [x] Understand Expanded and Flexible.
+- [x] Implement Expanded in the layout.
+- [x] Understand ListView.builder.
+- [x] Implement GridView.builder.
+- [x] Use Scaffold and AppBar.
+- [x] Implement navigation between screens.
+- [x] Create reusable PropertyCard widget.
+- [x] Pass property data through constructors.
+- [x] Test layout at different screen widths.
+- [x] Complete 15-question quiz (15/15).
+- [x] Explain Flutter's layout and rendering process.
+
+## Day 9 Status
+- Completed
+
+## Next
+- [ ] Begin Day 10 tasks.
+
+-------------------------------------------------------------------------------
