@@ -401,3 +401,33 @@ AI Real Estate Rental App
 - Avoid unnecessary complexity.
 
 --------------------------------------------------------------------
+
+# Project Context
+
+## Current Technology Stack
+* Backend: Django 5.2 + Django REST Framework
+* Frontend: Flutter
+* Database: SQLite
+* API communication: HTTP + JSON
+
+## Flutter API Integration
+* `property.dart` – Property model and JSON conversion.
+* `property_service.dart` – API request and property list.
+* `fetchProperties()` – Fetches properties from Django.
+* `PropertyList` – Displays properties using FutureBuilder and GridView.builder.
+
+### API Endpoint
+`http://127.0.0.1:8000/listing/listings/`
+
+### Current Integration Status
+* Flutter successfully fetches property data from Django.
+* JSON response is converted into Dart Property objects.
+* Property cards display title, location, annual rent and bedroom count.
+* CORS configured for Flutter Web.
+
+### Latest Progress
+* Backend Days 1–7: Completed
+* Flutter Days 8–10: Completed
+* Flutter Day 11: Completed
+
+-----------------------------------------------------------------------

@@ -394,3 +394,87 @@ Day 8 implementation completed. Knowledge checkpoint completed with one minor co
 Passed: Explained why setState() triggers a UI rebuild.
 
 -----------------------------------------------------------------------
+
+## Day 11
+
+how it works in your project:
+1. User opens the property listings screen in Flutter.
+2. Flutter sends an HTTP GET request to your Django API.
+3. Django receives the request and retrieves properties from the database.
+4. Django returns an HTTP response containing JSON data.
+5. Flutter receives the JSON and displays the properties.
+
+# Day 11 – Async, HTTP & JSON
+
+## Asynchronous Programming
+- `Future<T>` – represents a value available later.
+- `async` – marks a function as asynchronous.
+- `await` – waits for a Future without blocking the Flutter UI.
+- `Future<void>` – asynchronous function with no return value.
+
+## HTTP & API
+- HTTP – protocol for frontend-backend communication.
+- JSON – format for exchanging data.
+- REST API – convention for designing APIs.
+- Methods: `GET` (retrieve), `POST` (create), `PUT/PATCH` (update), `DELETE` (delete).
+- Status codes: `200` (success), `404` (not found), `500` (server error).
+
+## JSON & Django REST Framework
+- `response.body` – contains the API response as a JSON string.
+- `jsonDecode()` – converts JSON into Dart data structures.
+- Paginated DRF response:
+  - `count` – total records.
+  - `next` / `previous` – pagination URLs.
+  - `results` – list of records.
+- `data['results']` – extracts property records.
+
+## Dart Model Conversion
+- `factory Property.fromJson()` – converts a JSON Map into a Property object.
+- Django JSON keys use `snake_case`; Dart variables use `camelCase`.
+- `double.parse()` – converts numeric strings into doubles.
+- `.map()` – transforms each collection item.
+- `.toList()` – collects transformed items into a new List.
+- `Future<Property>` – Future returning one Property.
+- `Future<List<Property>>` – Future returning multiple Property objects.
+
+## API Data Flow
+
+HTTP Response
+    ↓
+response.body
+    ↓
+jsonDecode()
+    ↓
+data['results']
+    ↓
+.map(Property.fromJson)
+    ↓
+.toList()
+    ↓
+List<Property>
+
+### Topics Learned
+* Future, async/await
+* HTTP requests and REST API methods
+* JSON decoding using `jsonDecode()`
+* JSON-to-Dart object conversion using factory constructors
+* `FutureBuilder` for asynchronous UI
+* Loading, success and error states
+
+### Practical Work
+* Connected Flutter to the Django properties API.
+* Created `Property` model and `fromJson()` factory.
+* Implemented `fetchProperties()` using HTTP GET.
+* Displayed API data using `FutureBuilder` and `GridView.builder`.
+* Added property title, location, annual rent and bedroom count.
+* Configured CORS for Flutter Web.
+
+### Result
+* Successfully fetched and displayed live property data from Django.
+* Verified property cards in Chrome.
+
+### Status
+* Day 11 completed
+
+-----------------------------------------------------------------
+

@@ -337,4 +337,13 @@ Day 9 – Flutter Layouts and Navigation.
 - Next: Day 11
 
 ----------------------------------------------------------------------
+## Day 11 Verification
+* [x] HTTP GET request to Django API
+* [x] JSON decoding
+* [x] Dart model conversion
+* [x] FutureBuilder implementation
+* [x] Loading and error handling
+* [x] Property cards displaying API data
+* [x] CORS configured and verified
 
+--------------------------------------------------------------------
