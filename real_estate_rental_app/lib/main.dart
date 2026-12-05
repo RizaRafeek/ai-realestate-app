@@ -1,7 +1,7 @@
-
 import 'package:flutter/material.dart';
 import 'registration.dart';
 import 'enquiry.dart';
+import 'property_service.dart';
 
 void main() {
   runApp(const RentalApp());
@@ -80,19 +80,7 @@ class HomeScreen extends StatelessWidget {
               child: const Text('Enquiry'),
             ),
           Expanded(
-            child: GridView.builder(
-              itemCount: properties.length,
-              gridDelegate:
-                  const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-              ),
-              itemBuilder: (context, index) {
-                return PropertyCard(
-                  title: properties[index]['title']!,
-                  image: properties[index]['image']!,
-                );
-              },
-            ),
+            child: PropertyList(),
           ),
           Container(
             color: Colors.blue,
