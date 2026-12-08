@@ -1,3 +1,5 @@
+
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'services/auth_service.dart';
 
@@ -5,19 +7,19 @@ class RegistrationScreen extends StatefulWidget {
   const RegistrationScreen({super.key});
 
   @override
-  State<RegistrationScreen> createState() =>
-      _RegistrationScreenState();
+  State<RegistrationScreen> createState() => _RegistrationScreenState();
 }
 
 class _RegistrationScreenState extends State<RegistrationScreen> {
   final _formKey = GlobalKey<FormState>();
   final authService = AuthService();
 
+  bool isLoading = false;
+
   final passwordController = TextEditingController();
   final usernameController = TextEditingController();
   final emailController = TextEditingController();
   final confirmPasswordController = TextEditingController();
-
 
   @override
   void dispose() {
@@ -76,11 +78,10 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   if (value == null || value.isEmpty) {
                     return 'Please enter your email';
                   }
-                  if (!RegExp(
-                      r'^[^@\s]+@[^@\s]+\.[^@\s]+$',
-                    ).hasMatch(value.trim())) {
-                      return 'Please enter a valid email';
-                    }
+                  if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
+                      .hasMatch(value.trim())) {
+                    return 'Please enter a valid email';
+                  }
                   return null;
                 },
               ),
@@ -115,11 +116,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   if (value == null || value.isEmpty) {
                     return 'Please confirm your password';
                   }
-
                   if (value != passwordController.text) {
                     return 'Passwords do not match';
                   }
-
                   return null;
                 },
               ),
@@ -127,28 +126,80 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               const SizedBox(height: 25),
 
               ElevatedButton(
-                onPressed: () async {
-                  if (_formKey.currentState!.validate()) {
-                    String username = usernameController.text.trim();
-                    String email = emailController.text.trim();
-                    String password = passwordController.text;
-                    String confirmPassword = confirmPasswordController.text;
-                    try {
-                      final response = await authService.registerUser(username, email, password, confirmPassword);
+                onPressed: isLoading
+                    ? null
+                    : () async {
+                        if (!_formKey.currentState!.validate()) return;
 
-                      if (response.statusCode == 201) {
-                        print('Registration Successful');
-                      } else {
-                        print('Registration Failed');
-                        print('Status Code: ${response.statusCode}');
-                        print('Response: ${response.body}');
-                      }
-                    } catch (e) {
-                      print('Error occurred during registration: $e');
-                    }
-                  }
-                },
-                child: const Text('Register'),
+                        final username = usernameController.text.trim();
+                        final email = emailController.text.trim();
+                        final password = passwordController.text;
+                        final confirmPassword =
+                            confirmPasswordController.text;
+
+                        setState(() {
+                          isLoading = true;
+                        });
+
+                        try {
+                          final response = await authService.registerUser(
+                            username,
+                            email,
+                            password,
+                            confirmPassword,
+                          );
+
+                          if (!mounted) return;
+
+                          if (response.statusCode == 201) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Registration Successful'),
+                              ),
+                            );
+                          } else {
+                            final errors = jsonDecode(response.body);
+
+                            String errorMessage = 'Registration Failed';
+
+                            if (errors is Map<String, dynamic>) {
+                              final firstError = errors.values.firstOrNull;
+
+                              if (firstError is List &&
+                                  firstError.isNotEmpty) {
+                                errorMessage = firstError.first.toString();
+                              } else if (firstError is String) {
+                                errorMessage = firstError;
+                              }
+                            }
+
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text(errorMessage)),
+                            );
+                          }
+                        } catch (e) {
+                          if (!mounted) return;
+
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text(
+                                'Error occurred during registration',
+                              ),
+                            ),
+                          );
+
+                          debugPrint('Registration error: $e');
+                        } finally {
+                          if (mounted) {
+                            setState(() {
+                              isLoading = false;
+                            });
+                          }
+                        }
+                      },
+                child: isLoading
+                    ? const CircularProgressIndicator()
+                    : const Text('Register'),
               ),
             ],
           ),

@@ -478,3 +478,13 @@ List<Property>
 
 -----------------------------------------------------------------
 
+## Day 12 and 13
+
+The login flow will be:
+1. Flutter sends username and password to Django's /api/token/.
+2. Django returns access and refresh tokens.
+3. Flutter saves both using saveTokens().
+4. Login succeeds and the user proceeds to the home screen.
+
+flutter analyze : check for broken imports and things like that
+
