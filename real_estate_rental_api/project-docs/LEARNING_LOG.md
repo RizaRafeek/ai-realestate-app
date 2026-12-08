@@ -488,3 +488,70 @@ The login flow will be:
 
 flutter analyze : check for broken imports and things like that
 
+
+## Completed Tasks
+- [x] Connected Flutter registration form to Django registration API.
+- [x] Implemented success and failure SnackBars.
+- [x] Displayed backend validation errors in the UI.
+- [x] Implemented registration loading state.
+- [x] Disabled Register button during API requests.
+- [x] Added CircularProgressIndicator during registration.
+- [x] Used finally to reset loading state.
+- [x] Added mounted checks for safe asynchronous UI updates.
+- [x] Tested successful registration, weak password and duplicate email.
+- [x] Reviewed secure token storage utility.
+- [x] Documented Flutter-to-Django registration flow.
+- [x] Committed and pushed Day 13 changes to GitHub.
+
+## Concepts Learned
+
+- **JSON decoding (`jsonDecode`)** — Converts JSON response strings into Dart objects so backend data can be accessed.
+- **ScaffoldMessenger** — Provides a way to display SnackBars and other temporary messages in the Flutter UI.
+- **SnackBar** — Displays temporary feedback such as registration success or backend validation errors.
+- **setState()** — Notifies Flutter that widget state has changed and the UI needs rebuilding.
+- **Ternary operator (`condition ? value1 : value2`)** — Selects a value based on a condition; used to disable the Register button while loading.
+- **mounted** — Checks whether a StatefulWidget's State is still attached to the widget tree before using its context or updating it.
+- **try-catch-finally** — Handles exceptions and guarantees cleanup code runs after the request.
+- **Asynchronous UI handling** — Prevents unsafe UI updates when an HTTP request finishes after a widget is disposed.
+- **CircularProgressIndicator** — Displays a visual loading indicator while an operation is running.
+- **TextEditingController** — Reads and manages the values entered into form fields.
+- **dispose()** — Releases resources held by controllers when the widget is removed.
+
+## Project Components and Their Purpose
+
+- **AuthService (`auth_service.dart`)** — Keeps registration HTTP communication separate from the registration screen UI.
+- **ApiConfig (`api_config.dart`)** — Centralises the backend base URL so API endpoints can reuse one configuration.
+- **UserRegistrationSerializer (Django)** — Validates registration data, checks password confirmation and creates the user.
+- **User.objects.create_user()** — Creates a Django user while hashing the password instead of storing it as plain text.
+- **UserProfile (Django model)** — Stores additional user information, including the user's role, separately from Django's built-in User model.
+- **TENANT default role** — Assigns public registrations the tenant role instead of allowing users to choose privileged agent access.
+- **flutter_secure_storage** — Provides secure storage for authentication credentials on the client device.
+- **token_storage.dart** — Provides reusable functions to save, retrieve and delete access and refresh tokens.
+- **Access token** — Authenticates requests to protected backend endpoints.
+- **Refresh token** — Obtains a new access token when the current access token expires.
+- **JWT refresh rotation** — Replaces the refresh token when refreshing; Flutter must store the newly returned token pair.
+- **CORS configuration** — Allows the Flutter web application to make requests to the Django backend from its configured browser origin.
+
+## Registration Flow
+
+1. Flutter validates the registration form.
+2. AuthService sends a POST request to `/listing/register/`.
+3. Django routes the request to the registration view.
+4. UserRegistrationSerializer validates the submitted data.
+5. Django creates the User and hashes the password.
+6. Django creates the related UserProfile with the TENANT role.
+7. Django returns HTTP 201 with user details.
+8. Flutter processes the response and displays a success SnackBar.
+9. If validation fails, Django returns HTTP 400 and Flutter displays the relevant error.
+
+## Verification
+
+- [x] Registration API integration tested.
+- [x] Successful registration tested.
+- [x] Weak-password validation tested.
+- [x] Duplicate-email validation tested.
+- [x] Backend error messages displayed correctly.
+- [x] Registration loading state tested.
+- [x] Day 13 code committed and pushed.
+
+---------------------------------------------------------------------

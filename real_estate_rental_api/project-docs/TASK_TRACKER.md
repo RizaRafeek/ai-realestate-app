@@ -347,3 +347,19 @@ Day 9 – Flutter Layouts and Navigation.
 * [x] CORS configured and verified
 
 --------------------------------------------------------------------
+# Day 13 — Registration Integration
+
+## Completed Tasks
+- [x] Connected Flutter registration form to Django registration API.
+- [x] Implemented registration success and error SnackBars.
+- [x] Displayed backend validation errors in the UI.
+- [x] Implemented registration loading state.
+- [x] Disabled Register button during API requests.
+- [x] Added CircularProgressIndicator.
+- [x] Added mounted checks for safe asynchronous UI updates.
+- [x] Tested successful registration.
+- [x] Tested weak-password validation.
+- [x] Tested duplicate-email validation.
+- [x] Reviewed secure token storage utility.
+- [x] Committed and pushed Day 13 changes to GitHub.
+--------------------------------------------------------------------------

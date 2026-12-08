@@ -431,3 +431,101 @@ AI Real Estate Rental App
 * Flutter Day 11: Completed
 
 -----------------------------------------------------------------------
+# AI Real Estate Rental App — Project Context
+
+## Project Overview
+- **Goal:** Build a portfolio-quality real estate rental platform.
+- **Initial Market:** Dubai, with a data model supporting multiple countries.
+- **Inspiration:** Property Finder.
+- **Learning Goal:** Develop practical software engineering skills through independent implementation.
+
+## Tech Stack
+
+### Backend
+- Python
+- Django 5.2
+- Django REST Framework
+- SQLite (PostgreSQL planned)
+- Simple JWT
+- django-filter
+- Pillow
+
+### Frontend
+- Flutter
+- Dart
+- HTTP package
+- flutter_secure_storage
+
+## Project Structure
+
+### Backend
+- `listings/models.py` — Database models.
+- `listings/serializers.py` — API serialization and validation.
+- `listings/views.py` — API request handling.
+- `listings/permissions.py` — Authentication and access control.
+- `listings/filters.py` — Property filtering.
+- `listings/tests.py` — Backend tests.
+- `media/properties/` — Uploaded property images.
+
+### Frontend
+- `lib/registration.dart` — Registration screen.
+- `lib/login.dart` — Login screen (created; implementation pending).
+- `lib/services/auth_service.dart` — Authentication API requests.
+- `lib/services/token_storage.dart` — Secure JWT token storage utilities.
+- `lib/config/api_config.dart` — Backend base URL.
+
+## Backend Features
+
+- Property CRUD API.
+- Property image upload and management.
+- Property filtering, searching and ordering.
+- Pagination.
+- Authentication and ownership permissions.
+- User registration.
+- JWT authentication and refresh token rotation.
+
+## Important Models
+
+- **Property:** Stores property details, pricing, location and agent ownership.
+- **PropertyImage:** Stores images associated with properties.
+- **UserProfile:** Stores additional user information and role.
+- **User:** Django's built-in authentication user model.
+
+## User Roles
+- `AGENT` — Manages owned property listings.
+- `TENANT` — Searches and views properties.
+- Public registration defaults to `TENANT`.
+
+## Important API Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/listing/register/` | Register a user |
+| POST | `/api/token/` | Obtain JWT tokens |
+| POST | `/api/token/refresh/` | Refresh JWT tokens |
+| GET | `/listing/listings/` | Retrieve property listings |
+
+## Authentication
+- JWT access tokens authenticate protected requests.
+- Refresh tokens obtain new access tokens.
+- Refresh token rotation is enabled.
+- Flutter token storage utility is implemented but runtime testing is pending.
+
+## Current Project Status
+
+- Backend foundation and core APIs completed.
+- Flutter registration integration completed and tested.
+- Login UI and JWT integration are next.
+- Property listing and detail screens are pending.
+- AI integration is planned for a later phase.
+
+## Development Practices
+- Implement features independently.
+- Follow official documentation.
+- Keep frontend UI and API communication separated.
+- Validate inputs on the backend.
+- Test features before marking them complete.
+- Commit and push completed work to GitHub.
+- Update project documentation regularly.
+
+--------------------------------------------------------------
