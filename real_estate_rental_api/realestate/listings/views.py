@@ -3,11 +3,13 @@ from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import viewsets
 from rest_framework.filters import SearchFilter, OrderingFilter
 from rest_framework.exceptions import PermissionDenied, NotFound
-from .serializers import PropertySerializer, PropertyImageSerializer
+from .serializers import PropertySerializer, PropertyImageSerializer, UserRegistrationSerializer
 from .models import Property, PropertyImage
 from .permissions import UserPermissions, PropertyImagePermissions
 from .filters import PropertyFilter
 from .pagination import PropertyPagination
+from rest_framework.generics import CreateAPIView
+from rest_framework.permissions import AllowAny
 
 
 
@@ -56,6 +58,11 @@ class PropertyImageViewSet(viewsets.ModelViewSet):
         serializer.save()
 
 
+class UserRegistrationView(CreateAPIView):
+    serializer_class = UserRegistrationSerializer
+    permission_classes = [AllowAny]
+
+    
 
 
     

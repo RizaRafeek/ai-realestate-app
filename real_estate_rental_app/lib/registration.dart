@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'services/auth_service.dart';
 
 class RegistrationScreen extends StatefulWidget {
   const RegistrationScreen({super.key});
@@ -10,16 +11,20 @@ class RegistrationScreen extends StatefulWidget {
 
 class _RegistrationScreenState extends State<RegistrationScreen> {
   final _formKey = GlobalKey<FormState>();
+  final authService = AuthService();
 
   final passwordController = TextEditingController();
-  final nameController = TextEditingController();
+  final usernameController = TextEditingController();
   final emailController = TextEditingController();
+  final confirmPasswordController = TextEditingController();
+
 
   @override
   void dispose() {
     passwordController.dispose();
-    nameController.dispose();
+    usernameController.dispose();
     emailController.dispose();
+    confirmPasswordController.dispose();
     super.dispose();
   }
 
@@ -46,14 +51,14 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               const SizedBox(height: 25),
 
               TextFormField(
-                controller: nameController,
+                controller: usernameController,
                 decoration: const InputDecoration(
-                  labelText: 'Full Name',
+                  labelText: 'Username',
                   border: OutlineInputBorder(),
                 ),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Please enter your name';
+                    return 'Please enter a username';
                   }
                   return null;
                 },
@@ -100,6 +105,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               const SizedBox(height: 20),
 
               TextFormField(
+                controller: confirmPasswordController,
                 obscureText: true,
                 decoration: const InputDecoration(
                   labelText: 'Confirm Password',
@@ -121,16 +127,25 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               const SizedBox(height: 25),
 
               ElevatedButton(
-                onPressed: () {
+                onPressed: () async {
                   if (_formKey.currentState!.validate()) {
-                    String name = nameController.text;
-                    String email = emailController.text;
+                    String username = usernameController.text.trim();
+                    String email = emailController.text.trim();
                     String password = passwordController.text;
+                    String confirmPassword = confirmPasswordController.text;
+                    try {
+                      final response = await authService.registerUser(username, email, password, confirmPassword);
 
-                    print('Name: $name');
-                    print('Email: $email');
-
-                    print('Registration Successful');
+                      if (response.statusCode == 201) {
+                        print('Registration Successful');
+                      } else {
+                        print('Registration Failed');
+                        print('Status Code: ${response.statusCode}');
+                        print('Response: ${response.body}');
+                      }
+                    } catch (e) {
+                      print('Error occurred during registration: $e');
+                    }
                   }
                 },
                 child: const Text('Register'),

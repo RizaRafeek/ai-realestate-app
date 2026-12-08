@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
-import 'property.dart';
+import '../property.dart';
 
 Future<List<Property>> fetchProperties() async {
   final response = await http.get(
@@ -65,4 +65,5 @@ class PropertyList extends StatelessWidget {
     );
   }
 }
+
 

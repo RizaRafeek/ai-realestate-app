@@ -1,6 +1,9 @@
 from rest_framework import serializers
-from .models import Property, PropertyImage
-
+from .models import Property, PropertyImage, UserProfile
+from django.contrib.auth.models import User
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError as DjangoValidationError
+from django.db import transaction
 
 class PropertyImageSerializer(serializers.ModelSerializer):
     class Meta:
@@ -44,3 +47,52 @@ class PropertySerializer(serializers.ModelSerializer):
         if value is not None and value <= 0:
             raise serializers.ValidationError("Area should be positive")
         return value
+
+
+class UserRegistrationSerializer(serializers.ModelSerializer):
+    password = serializers.CharField(write_only=True)
+    password2 = serializers.CharField(write_only=True)
+
+    class Meta:
+        model = User
+        fields = ['username', 'email', 'password', 'password2']
+
+    def validate_email(self, value):
+        if User.objects.filter(email__iexact=value).exists():
+            raise serializers.ValidationError(
+                "A user with this email address already exists."
+            )
+
+        return value
+    
+
+    def validate(self, attrs):
+        if attrs['password'] != attrs['password2']:
+            raise serializers.ValidationError(
+                {'password': 'Password do not match'}
+            )
+        user = User(
+            username=attrs.get('username'),
+            email=attrs.get('email')
+        )
+
+        try:
+            validate_password(attrs['password'], user=user)
+        except DjangoValidationError as e:
+            raise serializers.ValidationError({
+                'password': e.messages
+            })
+        return attrs
+
+    @transaction.atomic
+    def create(self, validated_data):
+        validated_data.pop('password2')
+
+        user = User.objects.create_user(**validated_data)
+
+        UserProfile.objects.create(
+            user=user,
+            role=UserProfile.Role.TENANT
+        )
+        return user
+    

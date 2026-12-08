@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'registration.dart';
 import 'enquiry.dart';
-import 'property_service.dart';
+import 'services/property_service.dart';
 
 void main() {
   runApp(const RentalApp());
